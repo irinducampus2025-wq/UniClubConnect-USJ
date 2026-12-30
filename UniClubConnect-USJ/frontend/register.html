@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#03010E" />
+  <link rel="icon" type="image/png" href="images/logo-icon.png" />
+  <title>Create Account — UniTalent USJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5.3 CSS (CSC 1051 Frontend III) loaded BEFORE custom styles.css so custom rules cleanly override -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="register">
+  <header id="site-navbar"></header>
+
+  <main class="am-page" style="display:flex;justify-content:center;padding:110px 20px 80px;">
+    <div class="am-card am-reveal" style="width:100%;max-width:660px;padding:34px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <img src="images/logo-icon.png" alt="UniTalent" class="am-brand__logo" style="width:44px;height:44px;" />
+        <div>
+          <div style="font-family:var(--font-secondary);font-weight:800;font-size:19px;line-height:1.1;">Uni<span style="color:#937AFF;">Talent</span></div>
+          <div style="font-size:11px;letter-spacing:0.11em;text-transform:uppercase;color:#9c96b2;">USJ Clubs &amp; Projects Hub</div>
+        </div>
+      </div>
+      <h1 style="font-size:30px;font-weight:800;margin-bottom:6px;">Create Your Account</h1>
+      <p style="color:#9c96b2;font-size:14px;margin-bottom:24px;">Choose whether you're joining as a Student or a Club Leader.</p>
+
+      <form id="register-form" novalidate style="display:flex;flex-direction:column;gap:16px;">
+        <!-- Role Selector Pill -->
+        <input type="hidden" id="reg-role" value="student" />
+        <div id="reg-role-tabs" class="cir-tabs" style="align-self:flex-start;">
+          <button type="button" data-role="student" class="cir-tabs__t active">Student</button>
+          <button type="button" data-role="club_leader" class="cir-tabs__t">Club Leader</button>
+        </div>
+
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="reg-name">Full Name</label>
+            <input id="reg-name" class="am-input" required placeholder="e.g., Irindu Perera" />
+          </div>
+          <div>
+            <label class="am-field-label" for="reg-email">University Email</label>
+            <input id="reg-email" class="am-input" type="email" required placeholder="name@sjp.ac.lk" />
+          </div>
+        </div>
+
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="reg-password">Password (min 8 chars + number)</label>
+            <input id="reg-password" class="am-input" type="password" minlength="8" required placeholder="Strong password" />
+          </div>
+          <div>
+            <label class="am-field-label" for="reg-index">Student Index (Optional)</label>
+            <input id="reg-index" class="am-input" placeholder="e.g., AS/2025/101" />
+          </div>
+        </div>
+
+        <div class="am-grid am-grid-3">
+          <div>
+            <label class="am-field-label" for="reg-faculty">Faculty</label>
+            <select id="reg-faculty" class="am-select">
+              <option value="Faculty of Applied Sciences (FAS)">Faculty of Applied Sciences (FAS)</option>
+              <option value="Faculty of Management Studies &amp; Commerce (FMSC)">Faculty of Management Studies &amp; Commerce (FMSC)</option>
+              <option value="Faculty of Humanities &amp; Social Sciences (FHSS)">Faculty of Humanities &amp; Social Sciences (FHSS)</option>
+              <option value="Faculty of Engineering (FOE)">Faculty of Engineering (FOE)</option>
+              <option value="Faculty of Technology (FOT)">Faculty of Technology (FOT)</option>
+              <option value="Faculty of Medical Sciences (FMS)">Faculty of Medical Sciences (FMS)</option>
+              <option value="Faculty of Allied Health Sciences (FHS)">Faculty of Allied Health Sciences (FHS)</option>
+              <option value="Faculty of Computing">Faculty of Computing</option>
+            </select>
+          </div>
+          <div>
+            <label class="am-field-label" for="reg-department">Department</label>
+            <input id="reg-department" class="am-input" placeholder="Computer Science" />
+          </div>
+          <div>
+            <label class="am-field-label" for="reg-year">Year of Study</label>
+            <select id="reg-year" class="am-select">
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+              <option value="Alumni">Alumni</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="am-field-label" style="margin-bottom:10px;">Select Your Skills (for club &amp; project matching)</label>
+          <div id="reg-skills-grid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));gap:10px;padding:14px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid var(--color-border);"></div>
+        </div>
+
+        <button type="submit" id="reg-submit-btn" class="cir-btn cir-btn--primary" style="width:100%;margin-top:6px;">
+          <span id="reg-submit-label">Create Account</span>
+          <svg class="cir-btn__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </button>
+      </form>
+
+      <p style="text-align:center;font-size:14px;color:#9c96b2;margin-top:20px;margin-bottom:0;">
+        Already registered? <a href="login.html" style="color:#937AFF;font-weight:600;">Sign in</a>
+      </p>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/auth-pages.js"></script>
+</body>
+</html>

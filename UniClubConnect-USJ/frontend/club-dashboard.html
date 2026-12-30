@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#03010E" />
+  <link rel="icon" type="image/png" href="images/logo-icon.png" />
+  <title>Club Leader Command Center — UniTalent USJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5.3 CSS (CSC 1051 Frontend III) loaded BEFORE custom styles.css so custom rules cleanly override -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="club-dashboard">
+  <header id="site-navbar"></header>
+
+  <main class="am-page">
+    <div id="club-dashboard-mount" class="am-container" style="padding-bottom:80px;"></div>
+  </main>
+
+  <!-- Committee Add / Edit Modal -->
+  <div id="comm-modal" class="am-modal-backdrop hidden">
+    <div class="am-modal">
+      <h2 id="comm-modal-title" style="font-size:22px;margin-bottom:14px;">Add Committee Member</h2>
+      <form id="comm-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="comm-name">Full Name</label>
+            <input id="comm-name" class="am-input" required />
+          </div>
+          <div>
+            <label class="am-field-label" for="comm-role">Role Title</label>
+            <input id="comm-role" class="am-input" required placeholder="e.g., Secretary" />
+          </div>
+        </div>
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="comm-email">Email</label>
+            <input id="comm-email" type="email" class="am-input" />
+          </div>
+          <div>
+            <label class="am-field-label" for="comm-dept">Department</label>
+            <input id="comm-dept" class="am-input" />
+          </div>
+        </div>
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="comm-year">Year of Study</label>
+            <input id="comm-year" class="am-input" placeholder="3rd Year" />
+          </div>
+          <div>
+            <label class="am-field-label" for="comm-order">Display Order</label>
+            <input id="comm-order" type="number" min="1" value="5" class="am-input" />
+          </div>
+        </div>
+        <div>
+          <label class="am-field-label" for="comm-bio">Short Bio</label>
+          <textarea id="comm-bio" class="am-textarea" style="min-height:75px;"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" id="comm-cancel-btn" class="cir-btn cir-btn--ghost cir-btn--sm"><span>Cancel</span></button>
+          <button type="submit" class="cir-btn cir-btn--primary cir-btn--sm">
+            <span>Save Leader</span>
+            <svg class="cir-btn__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create / Edit Event Modal -->
+  <div id="event-modal" class="am-modal-backdrop hidden">
+    <div class="am-modal">
+      <h2 id="event-modal-title" style="font-size:22px;margin-bottom:14px;">Publish New Event</h2>
+      <form id="event-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="am-field-label" for="ev-title">Event Title</label>
+          <input id="ev-title" class="am-input" required />
+        </div>
+        <div>
+          <label class="am-field-label" for="ev-desc">Description</label>
+          <textarea id="ev-desc" class="am-textarea" required></textarea>
+        </div>
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="ev-date">Date &amp; Time</label>
+            <input id="ev-date" type="datetime-local" class="am-input" required />
+          </div>
+          <div>
+            <label class="am-field-label" for="ev-location">Location</label>
+            <input id="ev-location" class="am-input" required />
+          </div>
+        </div>
+        <div class="am-grid am-grid-3">
+          <div>
+            <label class="am-field-label" for="ev-category">Category</label>
+            <input id="ev-category" class="am-input" value="Workshop" />
+          </div>
+          <div>
+            <label class="am-field-label" for="ev-mode">Mode</label>
+            <select id="ev-mode" class="am-select">
+              <option value="in_person">In Person</option>
+              <option value="online">Online</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div>
+            <label class="am-field-label" for="ev-capacity">Capacity</label>
+            <input id="ev-capacity" type="number" min="1" value="100" class="am-input" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" id="ev-cancel-btn" class="cir-btn cir-btn--ghost cir-btn--sm"><span>Cancel</span></button>
+          <button type="submit" class="cir-btn cir-btn--primary cir-btn--sm">
+            <span id="event-submit-label">Publish Event</span>
+            <svg class="cir-btn__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create / Edit Club Modal -->
+  <div id="new-club-modal" class="am-modal-backdrop hidden">
+    <div class="am-modal">
+      <h2 id="club-modal-title" style="font-size:22px;margin-bottom:14px;">Launch a New Club / Society</h2>
+      <form id="new-club-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="am-field-label" for="nc-name">Club Name</label>
+          <input id="nc-name" class="am-input" required />
+        </div>
+        <div>
+          <label class="am-field-label" for="nc-tagline">Tagline</label>
+          <input id="nc-tagline" class="am-input" />
+        </div>
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="nc-category">Category</label>
+            <select id="nc-category" class="am-select"></select>
+          </div>
+          <div>
+            <label class="am-field-label" for="nc-membership">Membership</label>
+            <select id="nc-membership" class="am-select">
+              <option value="application_required">Application Required</option>
+              <option value="open">Open Join</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="am-field-label" for="nc-desc">Description</label>
+          <textarea id="nc-desc" class="am-textarea" required></textarea>
+        </div>
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="nc-location">Location</label>
+            <input id="nc-location" class="am-input" />
+          </div>
+          <div>
+            <label class="am-field-label" for="nc-schedule">Meeting Schedule</label>
+            <input id="nc-schedule" class="am-input" />
+          </div>
+        </div>
+        <div>
+          <label class="am-field-label" for="nc-faculty">Faculty Scope</label>
+          <input id="nc-faculty" class="am-input" placeholder="e.g., All Faculties, Faculty of Applied Sciences (FAS), FMSC" value="All Faculties" />
+        </div>
+        <div>
+          <label class="am-field-label" for="nc-skills">Needed Skills (comma separated)</label>
+          <input id="nc-skills" class="am-input" placeholder="JavaScript, Design, Marketing" />
+        </div>
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="nc-join-form">Official Join Form URL</label>
+            <input id="nc-join-form" type="url" class="am-input" placeholder="https://forms.gle/..." />
+          </div>
+          <div>
+            <label class="am-field-label" for="nc-whatsapp">WhatsApp Community URL</label>
+            <input id="nc-whatsapp" type="url" class="am-input" placeholder="https://chat.whatsapp.com/..." />
+          </div>
+        </div>
+        <div class="am-grid am-grid-2">
+          <div>
+            <label class="am-field-label" for="nc-instagram">Instagram URL</label>
+            <input id="nc-instagram" type="url" class="am-input" placeholder="https://instagram.com/..." />
+          </div>
+          <div>
+            <label class="am-field-label" for="nc-linkedin">LinkedIn URL</label>
+            <input id="nc-linkedin" type="url" class="am-input" placeholder="https://linkedin.com/company/..." />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" id="nc-cancel-btn" class="cir-btn cir-btn--ghost cir-btn--sm"><span>Cancel</span></button>
+          <button type="submit" class="cir-btn cir-btn--primary cir-btn--sm">
+            <span id="club-submit-label">Create Club</span>
+            <svg class="cir-btn__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/club-dashboard.js"></script>
+</body>
+</html>
